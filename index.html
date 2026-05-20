@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Балда</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+/* =============================================
+   БАЛДА — kawaii pink стили
+   ============================================= */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  --theme-transition: .9s;
+  font-family: 'Nunito', 'Segoe UI', Tahoma, sans-serif;
+  /* Аргильный фон: розовые ромбы из рефов */
+  background-color: #f4a3be;
+  background-image:
+    radial-gradient(ellipse 140% 55% at 50% 0%, rgba(255, 238, 248, 0.88) 0%, transparent 65%),
+    linear-gradient(135deg, rgba(255, 218, 234, 0.7) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 218, 234, 0.7) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 218, 234, 0.7) 25%, transparent 25%),
+    linear-gradient(45deg,  rgba(255, 218, 234, 0.7) 25%, transparent 25%);
+  background-size: auto, 38px 38px, 38px 38px, 38px 38px, 38px 38px;
+  background-position: 0 0, 0 0, 19px 0, 19px -19px, 0 19px;
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px 48px;
+  color: #5c3252;
+  overflow-x: hidden;
+  transition:
+    background-color var(--theme-transition) ease,
+    background-image var(--theme-transition) ease,
+    color var(--theme-transition) ease,
+    filter var(--theme-transition) ease;
+}
+
+body:not(.death-note-warning):not(.death-note-active) {
+  filter: none !important;
+}
+
+body.snake-restoring {
+  --theme-transition: .3s;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 28%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.035) 0,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    radial-gradient(circle at 20% 20%, rgba(140, 0, 0, 0.16), transparent 28%),
+    radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.06), transparent 24%);
+  mix-blend-mode: screen;
+  transition: opacity var(--theme-transition) ease;
+  z-index: 0;
+}
+
+body.death-note-warning {
+  --theme-transition: 3s;
+  background-color: #705a67;
+  background-image:
+    radial-gradient(ellipse 140% 55% at 50% 0%, rgba(255, 238, 248, 0.18) 0%, transparent 65%),
+    linear-gradient(135deg, rgba(255, 218, 234, 0.12) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 218, 234, 0.12) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 218, 234, 0.12) 25%, transparent 25%),
+    linear-gradient(45deg,  rgba(255, 218, 234, 0.12) 25%, transparent 25%);
+  background-size: auto, 38px 38px, 38px 38px, 38px 38px, 38px 38px;
+  background-position: 0 0, 0 0, 19px 0, 19px -19px, 0 19px;
+  filter: brightness(.78) contrast(1.02);
+}
+
+body.death-note-active {
+  --theme-transition: .12s;
+  background-color: #09090c;
+  background-image:
+    radial-gradient(ellipse 140% 55% at 50% 0%, rgba(255, 238, 248, 0.06) 0%, transparent 65%),
+    linear-gradient(135deg, rgba(255, 218, 234, 0.045) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 218, 234, 0.045) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 218, 234, 0.045) 25%, transparent 25%),
+    linear-gradient(45deg,  rgba(255, 218, 234, 0.045) 25%, transparent 25%);
+  background-size: auto, 38px 38px, 38px 38px, 38px 38px, 38px 38px;
+  background-position: 0 0, 0 0, 19px 0, 19px -19px, 0 19px;
+  filter: brightness(.5) contrast(1.08);
+}
+
+body.death-note-warning::before,
+body.death-note-active::before { opacity: 1; }
+
+/* ---- Экраны ---- */
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  z-index: 1;
+}
+.screen.active { display: flex; }
+
+/* ---- Логотип ---- */
+.logo {
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: .22em;
+  color: #fff;
+  text-shadow:
+    0 3px 0 #c8628a,
+    0 6px 18px rgba(200, 98, 138, 0.4);
+  margin-bottom: 20px;
+  text-align: center;
+  display: inline-block;
+  position: relative;
+}
+.logo::before {
+  content: '✦';
+  font-size: .85rem;
+  color: rgba(255, 255, 255, 0.75);
+  vertical-align: super;
+  margin-right: 8px;
+  display: inline-block;
+  animation: sparkle-pulse 2.4s ease-in-out infinite;
+}
+.logo::after {
+  content: '✦';
+  font-size: .85rem;
+  color: rgba(255, 255, 255, 0.75);
+  vertical-align: super;
+  margin-left: 8px;
+  display: inline-block;
+  animation: sparkle-pulse 2.4s ease-in-out infinite 1.2s;
+}
+@keyframes sparkle-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.3) rotate(20deg); }
+}
+
+.logo-small {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---- Карточка ---- */
+.card {
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 28px;
+  padding: 28px 28px 24px;
+  box-shadow:
+    0 8px 32px rgba(200, 98, 138, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  border: 2px solid rgba(255, 185, 215, 0.65);
+  width: 100%;
+  filter: none;
+}
+.card h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #c06090;
+}
+
+/* ---- Формы ---- */
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 700;
+  color: #c06090;
+  margin-bottom: 6px;
+}
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 11px 18px;
+  border: 2px solid #f5c4d8;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  background: #fff9fb;
+  color: #5c3252;
+}
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: #f48fb1;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(244, 143, 177, 0.22);
+}
+
+.pw-wrapper { position: relative; }
+.pw-wrapper input { padding-right: 46px; }
+.pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #d4a0bc;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 50%;
+  transition: color .15s;
+}
+.pw-toggle:hover { color: #c06090; }
+
+.hint {
+  display: block;
+  font-size: .78rem;
+  color: #d4a0bc;
+  font-weight: 600;
+  margin-top: 7px;
+  padding-left: 6px;
+}
+
+/* ---- Кнопки ---- */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 50px;
+  font-size: .95rem;
+  font-weight: 800;
+  font-family: 'Nunito', sans-serif;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: transform .1s, box-shadow .12s;
+}
+.btn:active { transform: translateY(3px); }
+
+.btn-primary {
+  background: #f48fb1;
+  color: #fff;
+  box-shadow: 0 5px 0 #c8648a, 0 8px 20px rgba(244, 143, 177, 0.35);
+}
+.btn-primary:hover {
+  background: #f06292;
+  box-shadow: 0 3px 0 #c8648a, 0 5px 14px rgba(244, 143, 177, 0.3);
+  transform: translateY(2px);
+}
+.btn-primary:disabled {
+  background: #f8bbd0;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.btn-secondary {
+  background: #fce4ec;
+  color: #c06090;
+  box-shadow: 0 5px 0 #e8b8cc, 0 8px 20px rgba(244, 143, 177, 0.15);
+}
+.btn-secondary:hover {
+  background: #f8d0e4;
+  box-shadow: 0 3px 0 #e8b8cc;
+  transform: translateY(2px);
+}
+.btn-secondary:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-full { width: 100%; margin-top: 8px; }
+
+/* ---- Секретное слово ---- */
+.secret-instruction {
+  background: #fff8e6;
+  border-left: 4px solid #ffb74d;
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #7a5c30;
+}
+
+/* ---- Игровой экран: шапка ---- */
+.scoreboard {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 22px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 20px rgba(200, 98, 138, 0.15);
+  border: 2px solid rgba(255, 185, 215, 0.55);
+  filter: none;
+}
+.score-card {
+  flex: 1;
+  text-align: center;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  transition: border-color .25s, background .25s;
+}
+.score-card.active-player {
+  background: #fce4ec;
+  border-color: #f48fb1;
+}
+.score-name { font-size: .75rem; color: #c8a0b8; font-weight: 700; margin-bottom: 2px; letter-spacing: .04em; }
+.score-value { font-size: 2rem; font-weight: 900; color: #e0608a; }
+
+/* ---- Чей ход ---- */
+.turn-banner {
+  width: 100%;
+  text-align: center;
+  font-size: .95rem;
+  font-weight: 800;
+  color: #c06090;
+  margin-bottom: 10px;
+  padding: 9px 18px;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 50px;
+  border: 2px solid rgba(255, 185, 215, 0.55);
+  letter-spacing: .04em;
+  transition:
+    background var(--theme-transition) ease,
+    color var(--theme-transition) ease,
+    border-color var(--theme-transition) ease,
+    box-shadow var(--theme-transition) ease;
+  filter: none;
+}
+
+/* ---- Сетка ---- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size, 5), 1fr);
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 24px;
+  padding: 14px;
+  box-shadow: 0 6px 24px rgba(200, 98, 138, 0.14);
+  border: 2px solid rgba(255, 185, 215, 0.5);
+  width: 100%;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background var(--theme-transition) ease,
+    border-color var(--theme-transition) ease,
+    box-shadow var(--theme-transition) ease,
+    filter var(--theme-transition) ease;
+  filter: none;
+}
+
+.cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  font-size: 1.35rem;
+  font-weight: 900;
+  position: relative;
+  cursor: default;
+  user-select: none;
+  border: 2.5px solid #f5c8d8;
+  transition: background .15s, border-color .15s, transform .1s, box-shadow .15s;
+  background: #fff8fb;
+  color: #5c3252;
+  touch-action: manipulation;
+  box-shadow: 0 3px 0 #edaec8;
+  transition:
+    background .15s,
+    border-color .15s,
+    transform .1s,
+    box-shadow .15s,
+    color .4s ease,
+    opacity .35s ease;
+  filter: none;
+}
+
+.cell.snake-target {
+  animation: snake-target-pulse .6s ease-in-out 2;
+}
+
+@keyframes snake-target-pulse {
+  0%, 100% { box-shadow: 0 3px 0 #edaec8, 0 0 0 0 rgba(178, 34, 34, 0); }
+  50% { box-shadow: 0 2px 0 #551313, 0 0 0 8px rgba(178, 34, 34, 0.22); }
+}
+
+.cell.snake-body,
+.cell.snake-head {
+  color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: brightness(1.45) !important;
+}
+
+.cell.snake-body {
+  background: #39ff14 !important;
+}
+
+.cell.snake-head {
+  background: #39ff14 !important;
+}
+
+.cell.snake-head.eating {
+  background: #7dff5a !important;
+}
+
+.cell.snake-bite-flash {
+  background: #ff2a2a !important;
+  border-color: #ff2a2a !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  filter: none !important;
+}
+
+.cell.snake-head.snake-bite-flash,
+.cell.snake-body.snake-bite-flash,
+.cell.filled.snake-head.snake-bite-flash,
+.cell.filled.snake-body.snake-bite-flash,
+.cell.can-place.snake-head.snake-bite-flash,
+.cell.can-place.snake-body.snake-bite-flash {
+  background: #ff2a2a !important;
+  border-color: #ff2a2a !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  filter: none !important;
+}
+
+body.death-note-warning .cell.snake-bite-flash,
+body.death-note-warning .cell.filled.snake-bite-flash,
+body.death-note-warning .cell.can-place.snake-bite-flash,
+body.death-note-active .cell.snake-bite-flash,
+body.death-note-active .cell.filled.snake-bite-flash,
+body.death-note-active .cell.can-place.snake-bite-flash {
+  background: #ff2a2a !important;
+  border-color: #ff2a2a !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  filter: none !important;
+}
+
+body.death-note-warning .cell.snake-head.snake-bite-flash,
+body.death-note-warning .cell.snake-body.snake-bite-flash,
+body.death-note-warning .cell.filled.snake-head.snake-bite-flash,
+body.death-note-warning .cell.filled.snake-body.snake-bite-flash,
+body.death-note-active .cell.snake-head.snake-bite-flash,
+body.death-note-active .cell.snake-body.snake-bite-flash,
+body.death-note-active .cell.filled.snake-head.snake-bite-flash,
+body.death-note-active .cell.filled.snake-body.snake-bite-flash {
+  background: #ff2a2a !important;
+  border-color: #ff2a2a !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  filter: none !important;
+}
+
+/* Скрытый input для вызова клавиатуры на мобильных */
+#kb-trap {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  font-size: 16px; /* iOS не зумит при font-size >= 16px */
+}
+
+/* Пустая клетка, куда можно поставить букву */
+.cell.can-place {
+  border-color: #ffd54f;
+  background: #fffde7;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #f0c030;
+}
+.cell.can-place:hover {
+  background: #fff9c4;
+  border-color: #ffca28;
+  transform: scale(1.07) translateY(-2px);
+  box-shadow: 0 5px 0 #f0c030;
+}
+
+/* Заполненная клетка */
+.cell.filled {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: #f0b8cc;
+  cursor: pointer;
+}
+.cell.filled:hover { background: #fce4ec; border-color: #f48fb1; }
+
+/* Только что размещённая буква (текущий ход) */
+.cell.placed {
+  background: #f48fb1 !important;
+  border-color: #d4709a !important;
+  color: #fff !important;
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 5px 0 #c8648a !important;
+}
+
+/* Клетка включена в путь слова */
+.cell.traced {
+  background: #b2dfdb !important;
+  border-color: #80cbc4 !important;
+  color: #00695c !important;
+  box-shadow: 0 3px 0 #6abdb6 !important;
+}
+
+/* Номер шага в пути */
+.path-num {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: .5rem;
+  font-weight: 800;
+  opacity: .85;
+}
+
+/* ---- Панель управления ---- */
+.controls-panel {
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 22px;
+  padding: 16px 18px;
+  box-shadow: 0 6px 20px rgba(200, 98, 138, 0.12);
+  border: 2px solid rgba(255, 185, 215, 0.5);
+  width: 100%;
+  margin-bottom: 10px;
+  transition:
+    background var(--theme-transition) ease,
+    border-color var(--theme-transition) ease,
+    box-shadow var(--theme-transition) ease;
+  filter: none;
+}
+
+/* Подсказка на игровом экране */
+.turn-hint {
+  font-size: .78rem;
+  color: #d4a0bc;
+  font-weight: 600;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+/* Выбранная пустая клетка — ожидает ввода буквы */
+.cell.selected-empty {
+  border-color: #ce93d8 !important;
+  background: #f3e5f5 !important;
+  cursor: text;
+  animation: pulse-border .9s ease-in-out infinite;
+  box-shadow: 0 3px 0 #b472c4 !important;
+}
+@keyframes pulse-border {
+  0%, 100% { border-color: #ce93d8; box-shadow: 0 0 0 0 rgba(206, 147, 216, .35), 0 3px 0 #b472c4; }
+  50%       { border-color: #e1bee7; box-shadow: 0 0 0 5px rgba(206, 147, 216, .12), 0 3px 0 #b472c4; }
+}
+
+.word-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.word-label { font-size: .9rem; color: #c8a0b8; font-weight: 700; }
+.word-display {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #c06090;
+  letter-spacing: .06em;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* ---- Сообщения ---- */
+.message {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 420px;
+  width: calc(100% - 32px);
+  padding: 12px 24px;
+  border-radius: 50px;
+  text-align: center;
+  font-size: .92rem;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  z-index: 999;
+  display: none;
+  pointer-events: none;
+}
+.message.info    { display: block; background: #fce4ec; color: #c06090;  border: 2px solid #f8bbd0; }
+.message.success { display: block; background: #e8f5e9; color: #2e7d32;  border: 2px solid #c8e6c9; }
+.message.warning { display: block; background: #fff8e1; color: #e65100;  border: 2px solid #ffe082; }
+.message.error   { display: block; background: #fce4ec; color: #b71c1c;  border: 2px solid #ef9a9a; }
+
+/* ---- Использованные слова ---- */
+.used-section {
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 22px;
+  padding: 14px 18px;
+  box-shadow: 0 6px 20px rgba(200, 98, 138, 0.12);
+  border: 2px solid rgba(255, 185, 215, 0.5);
+  width: 100%;
+  transition:
+    background var(--theme-transition) ease,
+    border-color var(--theme-transition) ease,
+    box-shadow var(--theme-transition) ease;
+  filter: none;
+}
+.used-title { font-size: .76rem; color: #d4a0bc; font-weight: 700; margin-bottom: 8px; letter-spacing: .06em; text-transform: uppercase; }
+.used-words { display: flex; flex-wrap: wrap; gap: 6px; }
+.word-tag {
+  padding: 4px 13px;
+  border-radius: 50px;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.word-tag.p1     { background: #fce4ec; color: #c06090; }
+.word-tag.p2     { background: #e8f5e9; color: #388e3c; }
+.word-tag.secret { background: #fff3e0; color: #e65100; text-decoration: line-through; }
+
+/* ---- Экран победителя ---- */
+.winner-text {
+  font-size: 1.7rem;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 22px;
+  color: #e0608a;
+}
+.final-scores { margin-bottom: 20px; }
+.final-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 2px dashed #fce4ec;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.final-score-row .pts { font-weight: 900; font-size: 1.2rem; color: #c06090; }
+.final-score-row.winner-row { color: #e0608a; }
+
+.secret-block {
+  background: #fff8e1;
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+  border: 2px solid #ffe082;
+}
+.secret-reveal { font-size: 1rem; font-weight: 800; color: #f57f17; margin-bottom: 6px; }
+.penalty-info  { font-size: .85rem; color: #a07840; font-weight: 600; }
+
+/* ---- Выбор никнейма: инпут + выпадающий список ---- */
+.nick-picker { position: relative; }
+.nick-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 2px solid #f48fb1;
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 8px 28px rgba(244, 143, 177, 0.22);
+  z-index: 200;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nick-dropdown.open { display: flex; }
+.nick-tag {
+  padding: 5px 14px;
+  border: 1.5px solid #f5c4d8;
+  border-radius: 50px;
+  background: #fff9fb;
+  font-size: .82rem;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+  user-select: none;
+  white-space: nowrap;
+}
+.nick-tag:hover:not(.taken) { border-color: #f48fb1; background: #fce4ec; color: #c06090; }
+.nick-tag.active-p1 { border-color: #f48fb1; background: #f48fb1; color: #fff; }
+.nick-tag.active-p2 { border-color: #81c784; background: #c8e6c9; color: #388e3c; }
+.nick-tag.taken     { opacity: .35; cursor: not-allowed; }
+
+/* ---- Игровой экран: двухколоночный лейаут ---- */
+#game-screen { max-width: 860px; }
+
+.game-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.game-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.game-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.game-main .turn-banner,
+.game-main .grid,
+.game-sidebar .scoreboard,
+.game-sidebar .controls-panel { margin-bottom: 0; }
+
+body.death-note-warning .card,
+body.death-note-warning .scoreboard,
+body.death-note-warning .controls-panel,
+body.death-note-warning .used-section,
+body.death-note-warning .turn-banner,
+body.death-note-warning .grid {
+  background: rgba(53, 46, 53, 0.82);
+  border-color: rgba(205, 197, 187, 0.32);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.26);
+}
+
+body.death-note-active .card,
+body.death-note-active .scoreboard,
+body.death-note-active .controls-panel,
+body.death-note-active .used-section,
+body.death-note-active .turn-banner,
+body.death-note-active .grid {
+  background: rgba(17, 17, 20, 0.88);
+  border-color: rgba(186, 174, 160, 0.22);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.5);
+}
+
+body.death-note-warning .cell,
+body.death-note-active .cell {
+  background: #2b2b2e;
+  border-color: #141417;
+  color: #f2efea !important;
+  box-shadow: 0 3px 0 #09090b;
+  filter: none;
+}
+
+body.death-note-warning input,
+body.death-note-warning button,
+body.death-note-warning .btn,
+body.death-note-warning .nick-dropdown,
+body.death-note-warning .secret-block,
+body.death-note-warning .message,
+body.death-note-active input,
+body.death-note-active button,
+body.death-note-active .btn,
+body.death-note-active .nick-dropdown,
+body.death-note-active .secret-block,
+body.death-note-active .message {
+  filter: brightness(.92);
+}
+
+body.death-note-active .cell {
+  background: #1f2023;
+  border-color: #0f1012;
+  color: #fcfaf5 !important;
+  box-shadow: 0 3px 0 #050507;
+}
+
+body.death-note-warning .cell.can-place,
+body.death-note-active .cell.can-place,
+body.death-note-warning .cell.filled,
+body.death-note-active .cell.filled,
+body.death-note-warning .cell.selected-empty,
+body.death-note-active .cell.selected-empty,
+body.death-note-warning .cell.traced,
+body.death-note-active .cell.traced,
+body.death-note-warning .cell.placed,
+body.death-note-active .cell.placed {
+  background: #2b2b2e !important;
+  border-color: #141417 !important;
+  color: #f2efea !important;
+  box-shadow: 0 3px 0 #09090b !important;
+}
+
+body.death-note-active .cell.can-place,
+body.death-note-active .cell.filled,
+body.death-note-active .cell.selected-empty,
+body.death-note-active .cell.traced,
+body.death-note-active .cell.placed {
+  background: #1f2023 !important;
+  border-color: #0f1012 !important;
+  color: #fcfaf5 !important;
+  box-shadow: 0 3px 0 #050507 !important;
+}
+
+body.death-note-warning .cell.can-place,
+body.death-note-active .cell.can-place {
+  background: rgba(255, 244, 214, 0.96);
+  border-color: #ac8d43;
+  box-shadow: 0 3px 0 #725925;
+}
+
+body.death-note-warning .cell.filled:hover,
+body.death-note-active .cell.filled:hover {
+  background: rgba(213, 205, 196, 0.98);
+  border-color: #8c7e74;
+}
+
+body.death-note-warning .cell.placed,
+body.death-note-active .cell.placed {
+  background: #7a1212 !important;
+  border-color: #3f0707 !important;
+  color: #f8ecec !important;
+  box-shadow: 0 5px 0 #290303 !important;
+}
+
+body.death-note-warning .cell.traced,
+body.death-note-active .cell.traced {
+  background: #d8d2c7 !important;
+  border-color: #938474 !important;
+  color: #2a2220 !important;
+  box-shadow: 0 3px 0 #7d6f61 !important;
+}
+
+body.death-note-warning .cell.snake-body,
+body.death-note-warning .cell.snake-head,
+body.death-note-warning .cell.filled.snake-body,
+body.death-note-warning .cell.filled.snake-head,
+body.death-note-warning .cell.can-place.snake-body,
+body.death-note-warning .cell.can-place.snake-head,
+body.death-note-active .cell.snake-body,
+body.death-note-active .cell.snake-head,
+body.death-note-active .cell.filled.snake-body,
+body.death-note-active .cell.filled.snake-head,
+body.death-note-active .cell.can-place.snake-body,
+body.death-note-active .cell.can-place.snake-head {
+  color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: brightness(1.45) !important;
+}
+
+body.death-note-warning .cell.snake-body,
+body.death-note-warning .cell.filled.snake-body,
+body.death-note-warning .cell.can-place.snake-body,
+body.death-note-active .cell.snake-body,
+body.death-note-active .cell.filled.snake-body,
+body.death-note-active .cell.can-place.snake-body {
+  background: #39ff14 !important;
+}
+
+body.death-note-warning .cell.snake-head,
+body.death-note-warning .cell.filled.snake-head,
+body.death-note-warning .cell.can-place.snake-head,
+body.death-note-active .cell.snake-head,
+body.death-note-active .cell.filled.snake-head,
+body.death-note-active .cell.can-place.snake-head {
+  background: #39ff14 !important;
+}
+
+body.death-note-warning .cell.snake-head.eating,
+body.death-note-warning .cell.filled.snake-head.eating,
+body.death-note-active .cell.snake-head.eating,
+body.death-note-active .cell.filled.snake-head.eating {
+  background: #7dff5a !important;
+}
+
+body.death-note-warning .turn-hint,
+body.death-note-active .turn-hint,
+body.death-note-warning .word-label,
+body.death-note-active .word-label,
+body.death-note-warning .used-title,
+body.death-note-active .used-title,
+body.death-note-warning .score-name,
+body.death-note-active .score-name,
+body.death-note-warning .hint,
+body.death-note-active .hint {
+  color: #b9ada5;
+}
+
+body.death-note-warning .score-card.active-player,
+body.death-note-active .score-card.active-player {
+  background: rgba(113, 26, 26, 0.28);
+  border-color: rgba(153, 52, 52, 0.8);
+}
+
+body.death-note-warning .word-tag.p1,
+body.death-note-active .word-tag.p1,
+body.death-note-warning .message.info,
+body.death-note-active .message.info {
+  background: #2c2025;
+  color: #ece2e4;
+  border-color: #5a434e;
+}
+
+body.death-note-warning .word-tag.p2,
+body.death-note-active .word-tag.p2 {
+  background: #342f2c;
+  color: #efe6d8;
+}
+
+body.death-note-warning .word-tag.secret,
+body.death-note-active .word-tag.secret {
+  background: #4b1212;
+  color: #f3d0d0;
+}
+
+@media (min-width: 700px) {
+  .game-area { flex-direction: row; align-items: flex-start; gap: 16px; }
+  .game-main { flex: 1; min-width: 0; }
+  .game-sidebar { width: 260px; flex-shrink: 0; }
+  .game-sidebar .btn-row { flex-wrap: wrap; justify-content: flex-start; }
+  .game-sidebar #btn-confirm { flex: 1 0 100%; margin-top: 2px; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ===== Экран настройки ===== -->
+  <div id="setup-screen" class="screen active">
+    <h1 class="logo">Б А Л Д А</h1>
+    <div class="card">
+      <h2>Настройка игры</h2>
+      <div class="form-group">
+        <label for="p1-name">Ник Игрока 1</label>
+        <div class="nick-picker">
+          <input type="text" id="p1-name" maxlength="25" placeholder="Введите ник или выберите…">
+          <div class="nick-dropdown" id="nicks-p1"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="p2-name">Ник Игрока 2</label>
+        <div class="nick-picker">
+          <input type="text" id="p2-name" maxlength="25" placeholder="Введите ник или выберите…">
+          <div class="nick-dropdown" id="nicks-p2"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="start-word">Начальное слово</label>
+        <input type="text" id="start-word" value="" maxlength="12" placeholder="" readonly>
+        <span class="hint">Случайно выбирается перед каждой новой игрой</span>
+      </div>
+      <button id="btn-setup-next" class="btn btn-primary btn-full">Далее →</button>
+    </div>
+  </div>
+
+  <!-- ===== Экран ввода секретного слова ===== -->
+  <div id="secret-screen" class="screen">
+    <h1 class="logo">Б А Л Д А</h1>
+    <div class="card">
+      <h2>Секретное слово</h2>
+      <p class="secret-instruction">
+        <strong id="secret-setter-name">Игрок 1</strong>, введите секретное слово.<br>
+        <em id="secret-other-name">Игрок 2</em> — отвернитесь!
+      </p>
+      <div class="form-group">
+        <label for="secret-input">Секретное слово</label>
+        <div class="pw-wrapper">
+          <input type="password" id="secret-input" placeholder="••••••" maxlength="30"
+                 autocomplete="off" autocorrect="off"
+                 spellcheck="false" inputmode="text">
+          <button type="button" id="toggle-secret" class="pw-toggle" aria-label="Показать/скрыть слово" tabindex="-1">
+            <svg class="eye-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-closed" style="display:none" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+        <span class="hint">Если соперник произнесёт это слово — он потеряет очки!</span>
+      </div>
+      <button id="btn-secret-done" class="btn btn-primary btn-full">Начать игру</button>
+    </div>
+  </div>
+
+  <!-- ===== Игровой экран ===== -->
+  <div id="game-screen" class="screen">
+    <div class="game-layout">
+
+      <!-- Горизонтальный ряд: поле | сайдбар — оба выровнены по верху -->
+      <div class="game-area">
+
+        <!-- Основная колонка: ход + поле -->
+        <div class="game-main">
+          <div id="turn-banner" class="turn-banner">Ход: Игрок 1</div>
+          <div id="grid" class="grid"></div>
+        </div>
+
+        <!-- Боковая панель: счёт, управление и использованные слова -->
+        <div class="game-sidebar">
+          <div class="scoreboard">
+            <div id="score-p1" class="score-card">
+              <div id="p1-score-name" class="score-name">Игрок 1</div>
+              <div id="p1-score-val" class="score-value">0</div>
+            </div>
+            <div id="score-p2" class="score-card">
+              <div id="p2-score-name" class="score-name">Игрок 2</div>
+              <div id="p2-score-val" class="score-value">0</div>
+            </div>
+          </div>
+          <div class="controls-panel">
+            <div class="turn-hint">Выберите пустую жёлтую и введите букву с клавиатуры. За один ход можно добавить только одну букву. Затем выберите кликните на все буквы составляющие ваше слово</div>
+            <div class="word-row">
+              <span class="word-label">Слово:</span>
+              <span id="current-word" class="word-display">—</span>
+            </div>
+            <div class="btn-row">
+              <button id="btn-cancel"  class="btn btn-secondary" disabled>Отмена</button>
+              <button id="btn-pass"    class="btn btn-secondary">Пас</button>
+              <button id="btn-confirm" class="btn btn-primary"   disabled>Подтвердить ✓</button>
+            </div>
+          </div>
+          <div class="used-section">
+            <div class="used-title">Использованные слова:</div>
+            <div id="used-words" class="used-words"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== Экран победителя ===== -->
+  <div id="gameover-screen" class="screen">
+    <h1 class="logo">Конец игры!</h1>
+    <div class="card">
+      <div id="winner-text" class="winner-text">Победитель!</div>
+      <div id="final-scores" class="final-scores"></div>
+      <div class="secret-block">
+        <div id="secret-reveal" class="secret-reveal"></div>
+        <div id="penalty-info" class="penalty-info"></div>
+      </div>
+      <button id="btn-new-game" class="btn btn-primary btn-full">Новая игра</button>
+    </div>
+  </div>
+
+  <!-- Глобальное сообщение — фиксировано внизу, видно на любом экране -->
+  <div id="message" class="message"></div>
+
+  <!-- Скрытый input: фокусируется при выборе клетки, вызывает клавиатуру на мобильных -->
+  <input id="kb-trap" type="text" inputmode="text" autocomplete="off"
+         autocorrect="off" autocapitalize="characters" spellcheck="false">
+
+  <script>
+// ============================================================
+// БАЛДА — логика игры
+// ============================================================
+
+const START_WORDS = [
+  'КАОРУ', 'АСУКА', 'ИКАРИ', 'СИНДЗИ', 'ТОДЗИ', 'КОДЗО',
+  'ГЭНДО', 'РИЦУКО', 'АЯНАМИ', 'МИСАТО', 'СИНДЗИ', 'ПЕНПЕН'
+];
+let GRID_SIZE = 5;
+const SNAKE_APPEAR_INTERVAL = 20000;
+const SNAKE_WARNING_DURATION = 500;
+const SNAKE_ACTIVE_DURATION = 6000;
+const SNAKE_SEGMENTS = 7;
+const NICKNAMES = [
+  'Лорд случайных промахов', 'Гроза тапков', 'Академик ерунды',
+  'Барон кривых ходов', 'Скуф вселенной', 'Капитан неловкость',
+  'Гений из подворотни', 'Повелитель промахов', 'Титан суеты'
+];
+let state = {};
+let currentStartWord = START_WORDS[0];
+
+function initState() {
+  state = {
+    phase: 'setup',
+    grid: Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null)),
+    scores: [0, 0],
+    currentPlayer: 0,
+    names: ['Игрок 1', 'Игрок 2'],
+    usedWords: [],
+    secretWord: '',
+    secretPenalty: [false, false],
+    selectedEmptyCell: null,
+    placedPos: null,
+    tracedPath: [],
+    consecutivePasses: 0,
+    seedMask: Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(false)),
+    snakeCycleTimer: null,
+    snakeWarningTimer: null,
+    snakeFinishTimer: null,
+    snakeAnimationFrame: null,
+    snakeMode: 'idle',
+    snakeLocked: false,
+    snakeTarget: null,
+    snakeCells: [],
+    snakePath: [],
+    snakeHasEaten: false,
+    snakeBiteFlash: null,
+    snakeBiteFlashTimer: null,
+  };
+  syncMoodTheme();
+}
+
+function init() {
+  clearSnakeTimers();
+  if (state && typeof state === 'object') {
+    resetSnakeState();
+  }
+  selectRandomStartWord();
+  initState();
+  bindButtons();
+  renderNickPicker();
+  syncGridSizeUi();
+  showScreen('setup-screen');
+}
+
+function selectRandomStartWord() {
+  currentStartWord = START_WORDS[Math.floor(Math.random() * START_WORDS.length)];
+  GRID_SIZE = currentStartWord.length;
+}
+
+function syncGridSizeUi() {
+  const startWordInput = document.getElementById('start-word');
+  const startWordLabel = document.querySelector('label[for="start-word"]');
+  const startWordHint = startWordInput?.nextElementSibling;
+
+  document.documentElement.style.setProperty('--grid-size', String(GRID_SIZE));
+
+  if (startWordLabel) {
+    startWordLabel.textContent = `Начальное слово (${GRID_SIZE} букв)`;
+  }
+  if (startWordHint) {
+    startWordHint.textContent = `Случайно выбрано: поле будет ${GRID_SIZE}×${GRID_SIZE}`;
+  }
+  if (startWordInput) {
+    startWordInput.maxLength = GRID_SIZE;
+    startWordInput.placeholder = currentStartWord;
+    startWordInput.value = currentStartWord;
+    startWordInput.readOnly = true;
+  }
+}
+
+function bindButtons() {
+  document.getElementById('btn-setup-next').onclick  = onSetupNext;
+  document.getElementById('btn-secret-done').onclick = onSecretDone;
+  document.getElementById('btn-confirm').onclick     = onConfirmWord;
+  document.getElementById('btn-pass').onclick        = onPass;
+  document.getElementById('btn-cancel').onclick      = onCancel;
+  document.getElementById('btn-new-game').onclick    = init;
+  document.getElementById('toggle-secret').onclick   = onToggleSecret;
+  // Используем прямое присваивание (не addEventListener) — чтобы повторный вызов
+  // bindButtons() при новой игре не накапливал дублирующиеся обработчики.
+  document.onkeydown = onKeyDown;
+  document.getElementById('kb-trap').oninput = onMobileInput;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function syncMoodTheme() {
+  const body = document.body;
+  body.classList.remove('death-note-warning', 'death-note-active');
+  if (state.snakeMode === 'warning') body.classList.add('death-note-warning');
+  if (state.snakeMode === 'active') body.classList.add('death-note-active');
+}
+
+// ============================================================
+// Выбор никнейма
+// ============================================================
+function renderNickPicker() {
+  [0, 1].forEach(p => {
+    const input    = document.getElementById(`p${p + 1}-name`);
+    const dropdown = document.getElementById(`nicks-p${p + 1}`);
+    input.value   = '';
+    input.oninput = updateNickTags;
+    input.onfocus = () => dropdown.classList.add('open');
+    input.onblur  = () => dropdown.classList.remove('open');
+
+    dropdown.innerHTML = NICKNAMES.map(nick =>
+      `<span class="nick-tag" data-nick="${escapeHtml(nick)}">${escapeHtml(nick)}</span>`
+    ).join('');
+    dropdown.querySelectorAll('.nick-tag').forEach(tag => {
+      // mousedown срабатывает до blur, поэтому e.preventDefault() не даёт инпуту потерять фокус
+      tag.addEventListener('mousedown', e => {
+        e.preventDefault();
+        input.value = tag.dataset.nick;
+        dropdown.classList.remove('open');
+        updateNickTags();
+      });
+    });
+  });
+  updateNickTags();
+}
+
+function updateNickTags() {
+  const vals = [
+    document.getElementById('p1-name').value.trim(),
+    document.getElementById('p2-name').value.trim(),
+  ];
+  [0, 1].forEach(p => {
+    const container = document.getElementById(`nicks-p${p + 1}`);
+    if (!container) return;
+    container.querySelectorAll('.nick-tag').forEach(tag => {
+      const nick = tag.dataset.nick;
+      tag.className = 'nick-tag';
+      if (vals[p] === nick)          tag.classList.add(p === 0 ? 'active-p1' : 'active-p2');
+      else if (vals[1 - p] === nick) tag.classList.add('taken');
+    });
+  });
+}
+
+// ============================================================
+// Экран настройки
+// ============================================================
+function onSetupNext() {
+  const name1 = document.getElementById('p1-name').value.trim() || 'Игрок 1';
+  const name2 = document.getElementById('p2-name').value.trim() || 'Игрок 2';
+
+  state.names     = [name1, name2];
+  state.startWord = currentStartWord;
+  state.phase     = 'secret';
+
+  document.getElementById('secret-setter-name').textContent = name1;
+  document.getElementById('secret-other-name').textContent  = name2;
+  const secInp = document.getElementById('secret-input');
+  secInp.value = '';
+  secInp.type  = 'password';
+  document.querySelector('#toggle-secret .eye-open').style.display  = '';
+  document.querySelector('#toggle-secret .eye-closed').style.display = 'none';
+  showScreen('secret-screen');
+}
+
+// ============================================================
+// Экран секретного слова
+// ============================================================
+function onSecretDone() {
+  const raw = document.getElementById('secret-input').value.normalize('NFC').trim().toUpperCase().replace(/[^А-ЯЁ]/g, '');
+
+  state.secretWord = raw;
+
+  const midRow = Math.floor(GRID_SIZE / 2);
+  for (let col = 0; col < GRID_SIZE; col++) {
+    state.grid[midRow][col] = state.startWord[col];
+    state.seedMask[midRow][col] = true;
+  }
+
+  state.phase = 'playing';
+  state.currentPlayer = 0;
+  showScreen('game-screen');
+  renderAll();
+  scheduleSnakeCycle();
+}
+
+// ============================================================
+// Вспомогательные функции сетки
+// ============================================================
+function isAdjacent(r1, c1, r2, c2) {
+  return Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1;
+}
+
+function isValidPlacement(row, col) {
+  if (state.grid[row][col] !== null) return false;
+  for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+    const r = row + dr, c = col + dc;
+    if (r >= 0 && r < GRID_SIZE && c >= 0 && c < GRID_SIZE && state.grid[r][c] !== null) return true;
+  }
+  return false;
+}
+
+function hasFreePlacements() {
+  for (let r = 0; r < GRID_SIZE; r++)
+    for (let c = 0; c < GRID_SIZE; c++)
+      if (isValidPlacement(r, c)) return true;
+  return false;
+}
+
+function isInteractionLocked() {
+  return state.phase === 'playing' && state.snakeLocked;
+}
+
+function clearPendingMove(removePlacedLetter = true) {
+  if (removePlacedLetter && state.placedPos) {
+    const [r, c] = state.placedPos;
+    state.grid[r][c] = null;
+  }
+  state.placedPos = null;
+  state.selectedEmptyCell = null;
+  state.tracedPath = [];
+  document.getElementById('kb-trap').blur();
+  document.getElementById('current-word').textContent = '—';
+}
+
+function getSnakeTargetCandidates() {
+  const cells = [];
+  for (let row = 0; row < GRID_SIZE; row++) {
+    for (let col = 0; col < GRID_SIZE; col++) {
+      if (state.grid[row][col] !== null) {
+        cells.push([row, col]);
+      }
+    }
+  }
+  return cells;
+}
+
+function scheduleSnakeCycle() {
+  clearSnakeTimers(false);
+  if (state.phase !== 'playing') return;
+
+  state.snakeWarningTimer = setTimeout(startSnakeWarning, SNAKE_APPEAR_INTERVAL - SNAKE_WARNING_DURATION);
+  state.snakeCycleTimer = setTimeout(() => {
+    startSnakeAppearance();
+    scheduleSnakeCycle();
+  }, SNAKE_APPEAR_INTERVAL);
+}
+
+function clearSnakeTimers(includeFinish = true) {
+  clearTimeout(state.snakeCycleTimer);
+  clearTimeout(state.snakeWarningTimer);
+  state.snakeCycleTimer = null;
+  state.snakeWarningTimer = null;
+  if (includeFinish) {
+    clearTimeout(state.snakeFinishTimer);
+    state.snakeFinishTimer = null;
+  }
+}
+
+function resetSnakeState() {
+  document.body.classList.add('snake-restoring');
+  cancelAnimationFrame(state.snakeAnimationFrame);
+  state.snakeAnimationFrame = null;
+  state.snakeMode = 'idle';
+  state.snakeLocked = false;
+  state.snakeTarget = null;
+  state.snakeCells = [];
+  state.snakePath = [];
+  state.snakeHasEaten = false;
+  state.selectedEmptyCell = null;
+  clearTimeout(state.snakeBiteFlashTimer);
+  state.snakeBiteFlashTimer = null;
+  state.snakeBiteFlash = null;
+
+  const trap = document.getElementById('kb-trap');
+  trap.value = '';
+  trap.blur();
+
+  syncMoodTheme();
+  clearTimeout(document.body._snakeRestoreTimer);
+  document.body._snakeRestoreTimer = setTimeout(() => {
+    document.body.classList.remove('snake-restoring');
+  }, 300);
+}
+
+function startSnakeWarning() {
+  if (state.phase !== 'playing' || state.snakeMode !== 'idle') return;
+  state.snakeMode = 'warning';
+  syncMoodTheme();
+}
+
+function startSnakeAppearance() {
+  if (state.phase !== 'playing') return;
+
+  clearTimeout(state.snakeFinishTimer);
+  state.snakeFinishTimer = null;
+  clearPendingMove(true);
+  state.snakeMode = 'active';
+  state.snakeLocked = true;
+  state.snakeHasEaten = false;
+  state.snakeCells = [];
+  state.snakePath = [];
+  state.snakeTarget = null;
+  syncMoodTheme();
+
+  const candidates = getSnakeTargetCandidates();
+  if (candidates.length) {
+    state.snakeTarget = candidates[Math.floor(Math.random() * candidates.length)];
+  }
+
+  renderAll();
+  animateSnakeRun();
+
+  state.snakeFinishTimer = setTimeout(finishSnakeAppearance, SNAKE_ACTIVE_DURATION);
+}
+
+function finishSnakeAppearance() {
+  clearTimeout(state.snakeFinishTimer);
+  state.snakeFinishTimer = null;
+  resetSnakeState();
+  renderAll();
+}
+
+function removeSnakeTarget() {
+  if (!state.snakeTarget || state.snakeHasEaten) return;
+  const [row, col] = state.snakeTarget;
+  if (state.grid[row][col] === null) return;
+
+  state.grid[row][col] = null;
+  state.snakeHasEaten = true;
+  state.snakeBiteFlash = [row, col];
+  clearTimeout(state.snakeBiteFlashTimer);
+  state.snakeBiteFlashTimer = setTimeout(() => {
+    state.snakeBiteFlash = null;
+    state.snakeBiteFlashTimer = null;
+    if (state.phase === 'playing') renderGrid();
+  }, 300);
+  renderGrid();
+}
+
+function randomEdgeCell() {
+  const edge = Math.floor(Math.random() * 4);
+  const idx = Math.floor(Math.random() * GRID_SIZE);
+  if (edge === 0) return [0, idx];
+  if (edge === 1) return [GRID_SIZE - 1, idx];
+  if (edge === 2) return [idx, 0];
+  return [idx, GRID_SIZE - 1];
+}
+
+function cellKey([row, col]) {
+  return `${row}:${col}`;
+}
+
+function isInsideGrid([row, col]) {
+  return row >= 0 && row < GRID_SIZE && col >= 0 && col < GRID_SIZE;
+}
+
+function isEdgeCell([row, col]) {
+  return row === 0 || col === 0 || row === GRID_SIZE - 1 || col === GRID_SIZE - 1;
+}
+
+function neighborsOf([row, col]) {
+  return [[row - 1, col], [row + 1, col], [row, col - 1], [row, col + 1]]
+    .filter(([r, c]) => r >= 0 && r < GRID_SIZE && c >= 0 && c < GRID_SIZE);
+}
+
+function buildWalkSegment(from, to, visited) {
+  const current = [...from];
+  const path = [];
+  let guard = 0;
+
+  while ((current[0] !== to[0] || current[1] !== to[1]) && guard < 100) {
+    guard++;
+    const options = neighborsOf(current)
+      .filter(([r, c]) => !visited.has(`${r}:${c}`) || (r === to[0] && c === to[1]))
+      .sort(() => Math.random() - 0.5)
+      .sort((a, b) => {
+        const da = Math.abs(a[0] - to[0]) + Math.abs(a[1] - to[1]);
+        const db = Math.abs(b[0] - to[0]) + Math.abs(b[1] - to[1]);
+        return da - db;
+      });
+
+    if (!options.length) break;
+    const next = options[0];
+    path.push(next);
+    visited.add(cellKey(next));
+    current[0] = next[0];
+    current[1] = next[1];
+  }
+
+  return path;
+}
+
+function buildSnakePath() {
+  const target = state.snakeTarget;
+  const startOptions = [];
+  for (let row = 0; row < GRID_SIZE; row++) {
+    for (let col = 0; col < GRID_SIZE; col++) {
+      const cell = [row, col];
+      if (isEdgeCell(cell) && (!target || row !== target[0] || col !== target[1])) {
+        startOptions.push(cell);
+      }
+    }
+  }
+  const start = startOptions[Math.floor(Math.random() * startOptions.length)] || randomEdgeCell();
+  const exitCandidates = [];
+  for (let row = 0; row < GRID_SIZE; row++) {
+    for (let col = 0; col < GRID_SIZE; col++) {
+      const cell = [row, col];
+      if (isEdgeCell(cell) && (row !== start[0] || col !== start[1])) {
+        exitCandidates.push(cell);
+      }
+    }
+  }
+  const exit = exitCandidates[Math.floor(Math.random() * exitCandidates.length)] || randomEdgeCell();
+  const visited = new Set([cellKey(start)]);
+  const path = [start];
+
+  if (target && (start[0] !== target[0] || start[1] !== target[1])) {
+    path.push(...buildWalkSegment(start, target, visited));
+  }
+
+  const tailStart = path[path.length - 1];
+  path.push(...buildWalkSegment(tailStart, exit, visited));
+
+  while (path.length < SNAKE_SEGMENTS + 6) {
+    const tail = path[path.length - 1];
+    const extra = neighborsOf(tail)
+      .filter(([r, c]) => !visited.has(`${r}:${c}`))
+      .sort(() => Math.random() - 0.5)[0];
+    if (!extra) break;
+    path.push(extra);
+    visited.add(cellKey(extra));
+  }
+
+  const prev = path[path.length - 2] || start;
+  const last = path[path.length - 1];
+  const dr = Math.sign(last[0] - prev[0]) || (last[0] === 0 ? -1 : last[0] === GRID_SIZE - 1 ? 1 : 0);
+  const dc = Math.sign(last[1] - prev[1]) || (last[1] === 0 ? -1 : last[1] === GRID_SIZE - 1 ? 1 : 0);
+  const exitDr = dr || (last[0] === 0 ? -1 : last[0] === GRID_SIZE - 1 ? 1 : 0);
+  const exitDc = dc || (last[1] === 0 ? -1 : last[1] === GRID_SIZE - 1 ? 1 : 0);
+
+  for (let step = 1; step <= SNAKE_SEGMENTS + 1; step++) {
+    path.push([last[0] + exitDr * step, last[1] + exitDc * step]);
+  }
+
+  return path;
+}
+
+function animateSnakeRun() {
+  const path = buildSnakePath();
+  if (!path.length) return;
+
+  state.snakePath = path;
+  const totalFrames = Math.max(path.length + SNAKE_SEGMENTS + 2, 12);
+  const startTime = performance.now();
+  let lastFrame = -1;
+  const targetIndex = state.snakeTarget
+    ? path.findIndex(([r, c]) => r === state.snakeTarget[0] && c === state.snakeTarget[1])
+    : -1;
+
+  const tick = now => {
+    if (state.phase !== 'playing' || state.snakeMode !== 'active') return;
+
+    const progress = Math.min((now - startTime) / SNAKE_ACTIVE_DURATION, 1);
+    const frame = Math.min(totalFrames - 1, Math.floor(progress * totalFrames));
+
+    if (frame !== lastFrame) {
+      lastFrame = frame;
+      const cells = [];
+      for (let i = 0; i < SNAKE_SEGMENTS; i++) {
+        const pathIndex = frame - i;
+        if (pathIndex >= 0 && pathIndex < path.length && isInsideGrid(path[pathIndex])) {
+          cells.push(path[pathIndex]);
+        }
+      }
+      state.snakeCells = cells;
+
+      if (!state.snakeHasEaten && targetIndex !== -1 && frame >= targetIndex) {
+        removeSnakeTarget();
+      }
+
+      renderGrid();
+      updateControls();
+
+      if (frame > 0 && cells.length === 0) {
+        finishSnakeAppearance();
+        return;
+      }
+    }
+
+    if (progress < 1) {
+      state.snakeAnimationFrame = requestAnimationFrame(tick);
+    } else {
+      finishSnakeAppearance();
+    }
+  };
+
+  state.snakeAnimationFrame = requestAnimationFrame(tick);
+}
+
+// ============================================================
+// Размещение буквы в выбранную клетку
+// ============================================================
+function placeLetter(ch) {
+  if (isInteractionLocked()) return;
+  if (!state.selectedEmptyCell) return;
+  if (!/^[А-ЯЁ]$/.test(ch)) return;
+
+  const [row, col] = state.selectedEmptyCell;
+
+  // Откатываем предыдущую размещённую букву, если была
+  if (state.placedPos) {
+    const [pr, pc] = state.placedPos;
+    state.grid[pr][pc] = null;
+    state.placedPos = null;
+    state.tracedPath = [];
+  }
+
+  state.grid[row][col]    = ch;
+  state.placedPos         = [row, col];
+  state.selectedEmptyCell = null;
+  state.tracedPath        = [];
+
+  document.getElementById('current-word').textContent = '—';
+  renderGrid();
+  updateControls();
+  showMsg('Буква размещена. Кликайте по клеткам, чтобы составить слово (синяя клетка должна войти в путь)', 'info');
+}
+
+// ============================================================
+// Ввод с физической клавиатуры (desktop)
+// ============================================================
+function onKeyDown(e) {
+  if (state.phase === 'playing' && e.code === 'Space') {
+    e.preventDefault();
+    if (state.snakeMode === 'idle') {
+      startSnakeAppearance();
+      scheduleSnakeCycle();
+    }
+    return;
+  }
+
+  if (e.key === 'Enter') {
+    if (state.phase === 'setup') {
+      e.preventDefault(); onSetupNext(); return;
+    }
+    if (state.phase === 'secret') {
+      e.preventDefault(); onSecretDone(); return;
+    }
+    if (state.phase === 'playing') {
+      const btn = document.getElementById('btn-confirm');
+      if (!btn.disabled) { e.preventDefault(); onConfirmWord(); }
+      return;
+    }
+  }
+
+  if (state.phase !== 'playing') return;
+  if (isInteractionLocked()) {
+    if (e.key.length === 1 || e.key === 'Escape') e.preventDefault();
+    return;
+  }
+  if (!state.selectedEmptyCell) return;
+
+  if (e.key === 'Escape') {
+    state.selectedEmptyCell = null;
+    document.getElementById('kb-trap').blur();
+    renderGrid();
+    updateControls();
+    return;
+  }
+
+  const ch = e.key.length === 1 ? e.key.toUpperCase() : '';
+  if (!/^[А-ЯЁ]$/.test(ch)) return;
+
+  e.preventDefault();
+  document.getElementById('kb-trap').value = '';
+  placeLetter(ch);
+}
+
+// ============================================================
+// Ввод с виртуальной клавиатуры (mobile)
+// ============================================================
+function onMobileInput(e) {
+  if (state.phase !== 'playing' || isInteractionLocked() || !state.selectedEmptyCell) {
+    e.target.value = '';
+    return;
+  }
+
+  // Берём последний введённый символ и очищаем поле
+  const raw = e.target.value;
+  e.target.value = '';
+  if (!raw) return;
+
+  // Ищем первую русскую букву в строке
+  const match = raw.match(/[А-ЯЁа-яё]/);
+  if (!match) return;
+
+  placeLetter(match[0].toUpperCase());
+}
+
+// ============================================================
+// Клик по клетке
+// ============================================================
+function onCellClick(row, col) {
+  if (state.phase !== 'playing') return;
+  if (isInteractionLocked()) return;
+
+  const letter = state.grid[row][col];
+
+  if (letter === null) {
+    if (!isValidPlacement(row, col)) return;
+    state.selectedEmptyCell = [row, col];
+    // Фокус на скрытый input — вызывает виртуальную клавиатуру на мобильных
+    const trap = document.getElementById('kb-trap');
+    trap.value = '';
+    trap.focus();
+    renderGrid();
+    updateControls();
+    showMsg('Введите букву с клавиатуры', 'info');
+    return;
+  }
+
+  if (!state.placedPos) {
+    showMsg('Сначала разместите новую букву: кликните пустую клетку и введите букву', 'warning');
+    return;
+  }
+
+  state.selectedEmptyCell = null;
+
+  const pathIdx = state.tracedPath.findIndex(([r, c]) => r === row && c === col);
+
+  if (pathIdx !== -1) {
+    if (pathIdx === state.tracedPath.length - 1) {
+      state.tracedPath.pop();
+    } else {
+      showMsg('Можно убрать только последнюю клетку пути', 'warning');
+      return;
+    }
+  } else {
+    if (state.tracedPath.length === 0) {
+      state.tracedPath.push([row, col]);
+    } else {
+      const [lr, lc] = state.tracedPath[state.tracedPath.length - 1];
+      if (!isAdjacent(row, col, lr, lc)) {
+        showMsg('Клетки в пути должны быть соседними!', 'warning');
+        return;
+      }
+      state.tracedPath.push([row, col]);
+    }
+  }
+
+  const word = state.tracedPath.map(([r, c]) => state.grid[r][c]).join('');
+  document.getElementById('current-word').textContent = word || '—';
+  renderGrid();
+  updateControls();
+}
+
+// ============================================================
+// Подтверждение слова
+// ============================================================
+function onConfirmWord() {
+  if (isInteractionLocked()) return;
+  if (!state.placedPos) return;
+
+  const [pr, pc] = state.placedPos;
+  const hasPlaced = state.tracedPath.some(([r, c]) => r === pr && c === pc);
+  if (!hasPlaced) {
+    showMsg('Путь слова должен включать только что размещённую букву!', 'error');
+    return;
+  }
+
+  if (state.tracedPath.length < 2) {
+    showMsg('Слово должно состоять минимум из 2 букв', 'error');
+    return;
+  }
+
+  const word = state.tracedPath.map(([r, c]) => state.grid[r][c]).join('');
+
+  if (state.usedWords.some(uw => uw.word === word)) {
+    showMsg(`Слово «${word}» уже было!`, 'error');
+    return;
+  }
+
+  acceptWord(word);
+}
+
+// ============================================================
+// Фиксация слова
+// ============================================================
+function acceptWord(word) {
+  const player = state.currentPlayer;
+  let isSecret = false;
+
+  if (word === state.secretWord && !state.secretPenalty[player]) {
+    state.secretPenalty[player] = true;
+    state.scores[player] -= word.length;
+    isSecret = true;
+    showMsg(`«${word}» — это секретное слово! Штраф: −${word.length} очков!`, 'warning');
+  } else {
+    state.scores[player] += word.length;
+    showMsg(`«${word}» — +${word.length} очков!`, 'success');
+  }
+
+  state.usedWords.push({ word, player, isSecret });
+  state.placedPos         = null;
+  state.selectedEmptyCell = null;
+  state.tracedPath        = [];
+  state.consecutivePasses = 0;
+
+  document.getElementById('current-word').textContent = '—';
+
+  if (!hasFreePlacements()) { endGame(); return; }
+
+  state.currentPlayer = 1 - player;
+  renderAll();
+}
+
+// ============================================================
+// Пас
+// ============================================================
+function onPass() {
+  if (isInteractionLocked()) return;
+  if (state.placedPos) {
+    const [r, c] = state.placedPos;
+    state.grid[r][c] = null;
+  }
+  state.placedPos         = null;
+  state.selectedEmptyCell = null;
+  state.tracedPath        = [];
+  document.getElementById('current-word').textContent = '—';
+
+  state.consecutivePasses++;
+  if (state.consecutivePasses >= 2) { endGame(); return; }
+
+  const prev = state.currentPlayer;
+  state.currentPlayer = 1 - prev;
+  renderAll();
+  showMsg(`${state.names[prev]} пасует`, 'info');
+}
+
+// ============================================================
+// Отмена хода
+// ============================================================
+function onCancel() {
+  if (isInteractionLocked()) return;
+  if (state.placedPos) {
+    const [r, c] = state.placedPos;
+    state.grid[r][c] = null;
+  }
+  state.placedPos         = null;
+  state.selectedEmptyCell = null;
+  state.tracedPath        = [];
+  document.getElementById('kb-trap').blur();
+  document.getElementById('current-word').textContent = '—';
+  renderGrid();
+  updateControls();
+  showMsg('Ход сброшен', 'info');
+}
+
+// ============================================================
+// Конец игры
+// ============================================================
+function endGame() {
+  clearSnakeTimers();
+  resetSnakeState();
+  state.phase = 'gameover';
+
+  const [s0, s1] = state.scores;
+  const [n0, n1] = state.names;
+
+  let winnerText;
+  if (s0 > s1)      winnerText = `Победитель: ${n0}!`;
+  else if (s1 > s0) winnerText = `Победитель: ${n1}!`;
+  else              winnerText = 'Ничья!';
+
+  document.getElementById('winner-text').textContent = winnerText;
+
+  const maxScore = Math.max(s0, s1);
+  document.getElementById('final-scores').innerHTML =
+    [{ name: n0, score: s0 }, { name: n1, score: s1 }]
+    .map(({ name, score }) => `
+      <div class="final-score-row ${score === maxScore && s0 !== s1 ? 'winner-row' : ''}">
+        <span>${escapeHtml(name)}</span>
+        <span class="pts">${score} очков</span>
+      </div>`).join('');
+
+  document.getElementById('secret-reveal').textContent =
+    `Секретное слово было: «${state.secretWord}»`;
+
+  const penLines = [];
+  if (state.secretPenalty[0]) penLines.push(`${n0} произнёс секретное слово (−${state.secretWord.length} очков)`);
+  if (state.secretPenalty[1]) penLines.push(`${n1} произнёс секретное слово (−${state.secretWord.length} очков)`);
+  document.getElementById('penalty-info').textContent =
+    penLines.length ? penLines.join('. ') : 'Никто не произнёс секретное слово.';
+
+  showScreen('gameover-screen');
+}
+
+// ============================================================
+// Рендеринг
+// ============================================================
+function renderAll() {
+  renderGrid();
+  renderScores();
+  document.getElementById('turn-banner').textContent = `Ход: ${state.names[state.currentPlayer]}`;
+  updateControls();
+  renderUsedWords();
+}
+
+function renderGrid() {
+  const gridEl = document.getElementById('grid');
+  gridEl.innerHTML = '';
+
+  for (let row = 0; row < GRID_SIZE; row++) {
+    for (let col = 0; col < GRID_SIZE; col++) {
+      const letter   = state.grid[row][col];
+      const isPlaced = state.placedPos && state.placedPos[0] === row && state.placedPos[1] === col;
+      const isSel    = state.selectedEmptyCell && state.selectedEmptyCell[0] === row && state.selectedEmptyCell[1] === col;
+      const pathIdx  = state.tracedPath.findIndex(([r, c]) => r === row && c === col);
+
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      if (state.snakeBiteFlash && state.snakeBiteFlash[0] === row && state.snakeBiteFlash[1] === col) {
+        cell.classList.add('snake-bite-flash');
+      }
+      if (state.snakeTarget && state.snakeTarget[0] === row && state.snakeTarget[1] === col && !state.snakeHasEaten) {
+        cell.classList.add('snake-target');
+      }
+
+      const snakeIndex = state.snakeCells.findIndex(([r, c]) => r === row && c === col);
+      const isSnakeHead = snakeIndex === 0;
+      const isSnakeBody = snakeIndex > 0;
+
+      if (letter !== null) {
+        cell.classList.add('filled');
+        cell.textContent = letter;
+        if (isPlaced) cell.classList.add('placed');
+        if (pathIdx !== -1) {
+          cell.classList.add('traced');
+          const num = document.createElement('span');
+          num.className = 'path-num';
+          num.textContent = pathIdx + 1;
+          cell.appendChild(num);
+        }
+      } else if (isSel) {
+        cell.classList.add('selected-empty');
+        cell.textContent = '_';
+      } else {
+        if (state.phase === 'playing' && isValidPlacement(row, col)) {
+          cell.classList.add('can-place');
+        }
+      }
+
+      if (isSnakeBody) cell.classList.add('snake-body');
+      if (isSnakeHead) {
+        cell.classList.add('snake-head');
+        if (state.snakeTarget && !state.snakeHasEaten && row === state.snakeTarget[0] && col === state.snakeTarget[1]) {
+          cell.classList.add('eating');
+        }
+      }
+
+      cell.addEventListener('click', () => onCellClick(row, col));
+      gridEl.appendChild(cell);
+    }
+  }
+}
+
+function renderScores() {
+  document.getElementById('p1-score-name').textContent = state.names[0];
+  document.getElementById('p2-score-name').textContent = state.names[1];
+  document.getElementById('p1-score-val').textContent  = state.scores[0];
+  document.getElementById('p2-score-val').textContent  = state.scores[1];
+  document.getElementById('score-p1').classList.toggle('active-player', state.currentPlayer === 0);
+  document.getElementById('score-p2').classList.toggle('active-player', state.currentPlayer === 1);
+}
+
+function updateControls() {
+  const hasPlaced    = state.placedPos !== null;
+  const pathLen      = state.tracedPath.length;
+  const placedInPath = hasPlaced &&
+    state.tracedPath.some(([r, c]) => r === state.placedPos[0] && c === state.placedPos[1]);
+
+  const locked = isInteractionLocked();
+  document.getElementById('btn-confirm').disabled = locked || !(pathLen >= 2 && placedInPath);
+  document.getElementById('btn-cancel').disabled  = locked || (!hasPlaced && !state.selectedEmptyCell);
+  document.getElementById('btn-pass').disabled    = locked;
+}
+
+function renderUsedWords() {
+  document.getElementById('used-words').innerHTML =
+    state.usedWords.map(({ word, player, isSecret }) => {
+      const cls = isSecret ? 'secret' : (player === 0 ? 'p1' : 'p2');
+      return `<span class="word-tag ${cls}">${word}</span>`;
+    }).join('');
+}
+
+// ============================================================
+// Переключатель видимости секретного слова
+// ============================================================
+function onToggleSecret() {
+  const inp  = document.getElementById('secret-input');
+  const show = inp.type === 'password';
+  inp.type   = show ? 'text' : 'password';
+  document.querySelector('#toggle-secret .eye-open').style.display  = show ? 'none' : '';
+  document.querySelector('#toggle-secret .eye-closed').style.display = show ? ''    : 'none';
+  inp.focus();
+}
+
+// ============================================================
+// Утилиты
+// ============================================================
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// ============================================================
+// Сообщение
+// ============================================================
+function showMsg(text, type = 'info') {
+  const el = document.getElementById('message');
+  el.textContent = text;
+  el.className   = `message ${type}`;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.textContent = ''; el.className = 'message'; }, 3500);
+}
+
+// ============================================================
+// Старт
+// ============================================================
+document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
