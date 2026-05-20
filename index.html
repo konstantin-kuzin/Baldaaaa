@@ -73,34 +73,29 @@ body::before {
 
 body.death-note-warning {
   --theme-transition: 3s;
-  background-color: #705a67;
+  background-color: #8d8d8d;
   background-image:
-    radial-gradient(ellipse 140% 55% at 50% 0%, rgba(255, 238, 248, 0.18) 0%, transparent 65%),
-    linear-gradient(135deg, rgba(255, 218, 234, 0.12) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(255, 218, 234, 0.12) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(255, 218, 234, 0.12) 25%, transparent 25%),
-    linear-gradient(45deg,  rgba(255, 218, 234, 0.12) 25%, transparent 25%);
+    radial-gradient(ellipse 140% 55% at 50% 0%, rgba(245, 245, 245, 0.55) 0%, transparent 65%),
+    linear-gradient(135deg, rgba(220, 220, 220, 0.42) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(220, 220, 220, 0.42) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(220, 220, 220, 0.42) 25%, transparent 25%),
+    linear-gradient(45deg,  rgba(220, 220, 220, 0.42) 25%, transparent 25%);
   background-size: auto, 38px 38px, 38px 38px, 38px 38px, 38px 38px;
   background-position: 0 0, 0 0, 19px 0, 19px -19px, 0 19px;
-  filter: brightness(.78) contrast(1.02);
 }
 
 body.death-note-active {
   --theme-transition: .12s;
-  background-color: #09090c;
+  background-color: #353535;
   background-image:
-    radial-gradient(ellipse 140% 55% at 50% 0%, rgba(255, 238, 248, 0.06) 0%, transparent 65%),
-    linear-gradient(135deg, rgba(255, 218, 234, 0.045) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(255, 218, 234, 0.045) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(255, 218, 234, 0.045) 25%, transparent 25%),
-    linear-gradient(45deg,  rgba(255, 218, 234, 0.045) 25%, transparent 25%);
+    radial-gradient(ellipse 140% 55% at 50% 0%, rgba(205, 205, 205, 0.18) 0%, transparent 65%),
+    linear-gradient(135deg, rgba(150, 150, 150, 0.14) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(150, 150, 150, 0.14) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(150, 150, 150, 0.14) 25%, transparent 25%),
+    linear-gradient(45deg,  rgba(150, 150, 150, 0.14) 25%, transparent 25%);
   background-size: auto, 38px 38px, 38px 38px, 38px 38px, 38px 38px;
   background-position: 0 0, 0 0, 19px 0, 19px -19px, 0 19px;
-  filter: brightness(.5) contrast(1.08);
 }
-
-body.death-note-warning::before,
-body.death-note-active::before { opacity: 1; }
 
 /* ---- Экраны ---- */
 .screen {
@@ -349,11 +344,8 @@ input[type="password"]:focus {
   display: grid;
   grid-template-columns: repeat(var(--grid-size, 5), 1fr);
   gap: 7px;
-  background: rgba(255, 255, 255, 0.82);
   border-radius: 24px;
   padding: 14px;
-  box-shadow: 0 6px 24px rgba(200, 98, 138, 0.14);
-  border: 2px solid rgba(255, 185, 215, 0.5);
   width: 100%;
   margin-bottom: 12px;
   position: relative;
@@ -364,6 +356,19 @@ input[type="password"]:focus {
     box-shadow var(--theme-transition) ease,
     filter var(--theme-transition) ease;
   filter: none;
+}
+
+.grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 6px 24px rgba(200, 98, 138, 0.14);
+  border: 2px solid rgba(255, 185, 215, 0.5);
+  pointer-events: none;
+  z-index: 0;
+  transition: filter var(--theme-transition) ease;
 }
 
 .cell {
@@ -391,6 +396,7 @@ input[type="password"]:focus {
     color .4s ease,
     opacity .35s ease;
   filter: none;
+  z-index: 1;
 }
 
 .cell.snake-target {
@@ -419,7 +425,7 @@ input[type="password"]:focus {
 }
 
 .cell.snake-head.eating {
-  background: #7dff5a !important;
+  background: #ff2a2a !important;
 }
 
 .cell.snake-bite-flash {
@@ -490,10 +496,9 @@ body.death-note-active .cell.filled.snake-body.snake-bite-flash {
   box-shadow: 0 3px 0 #f0c030;
 }
 .cell.can-place:hover {
-  background: #fff9c4;
-  border-color: #ffca28;
-  transform: scale(1.07) translateY(-2px);
-  box-shadow: 0 5px 0 #f0c030;
+  background: #ffe082;
+  border-color: #ffb300;
+  box-shadow: 0 3px 0 #e0a800;
 }
 
 /* Заполненная клетка */
@@ -741,112 +746,34 @@ body.death-note-active .cell.filled.snake-body.snake-bite-flash {
 .game-sidebar .controls-panel { margin-bottom: 0; }
 
 body.death-note-warning .card,
+body.death-note-warning .grid::before,
 body.death-note-warning .scoreboard,
 body.death-note-warning .controls-panel,
 body.death-note-warning .used-section,
 body.death-note-warning .turn-banner,
-body.death-note-warning .grid {
-  background: rgba(53, 46, 53, 0.82);
-  border-color: rgba(205, 197, 187, 0.32);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.26);
-}
-
-body.death-note-active .card,
-body.death-note-active .scoreboard,
-body.death-note-active .controls-panel,
-body.death-note-active .used-section,
-body.death-note-active .turn-banner,
-body.death-note-active .grid {
-  background: rgba(17, 17, 20, 0.88);
-  border-color: rgba(186, 174, 160, 0.22);
-  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.5);
-}
-
-body.death-note-warning .cell,
-body.death-note-active .cell {
-  background: #2b2b2e;
-  border-color: #141417;
-  color: #f2efea !important;
-  box-shadow: 0 3px 0 #09090b;
-  filter: none;
-}
-
 body.death-note-warning input,
 body.death-note-warning button,
 body.death-note-warning .btn,
 body.death-note-warning .nick-dropdown,
 body.death-note-warning .secret-block,
 body.death-note-warning .message,
+body.death-note-warning .word-tag,
+body.death-note-warning .cell:not(.snake-head):not(.snake-body):not(.snake-bite-flash),
+body.death-note-active .card,
+body.death-note-active .grid::before,
+body.death-note-active .scoreboard,
+body.death-note-active .controls-panel,
+body.death-note-active .used-section,
+body.death-note-active .turn-banner,
 body.death-note-active input,
 body.death-note-active button,
 body.death-note-active .btn,
 body.death-note-active .nick-dropdown,
 body.death-note-active .secret-block,
-body.death-note-active .message {
-  filter: brightness(.92);
-}
-
-body.death-note-active .cell {
-  background: #1f2023;
-  border-color: #0f1012;
-  color: #fcfaf5 !important;
-  box-shadow: 0 3px 0 #050507;
-}
-
-body.death-note-warning .cell.can-place,
-body.death-note-active .cell.can-place,
-body.death-note-warning .cell.filled,
-body.death-note-active .cell.filled,
-body.death-note-warning .cell.selected-empty,
-body.death-note-active .cell.selected-empty,
-body.death-note-warning .cell.traced,
-body.death-note-active .cell.traced,
-body.death-note-warning .cell.placed,
-body.death-note-active .cell.placed {
-  background: #2b2b2e !important;
-  border-color: #141417 !important;
-  color: #f2efea !important;
-  box-shadow: 0 3px 0 #09090b !important;
-}
-
-body.death-note-active .cell.can-place,
-body.death-note-active .cell.filled,
-body.death-note-active .cell.selected-empty,
-body.death-note-active .cell.traced,
-body.death-note-active .cell.placed {
-  background: #1f2023 !important;
-  border-color: #0f1012 !important;
-  color: #fcfaf5 !important;
-  box-shadow: 0 3px 0 #050507 !important;
-}
-
-body.death-note-warning .cell.can-place,
-body.death-note-active .cell.can-place {
-  background: rgba(255, 244, 214, 0.96);
-  border-color: #ac8d43;
-  box-shadow: 0 3px 0 #725925;
-}
-
-body.death-note-warning .cell.filled:hover,
-body.death-note-active .cell.filled:hover {
-  background: rgba(213, 205, 196, 0.98);
-  border-color: #8c7e74;
-}
-
-body.death-note-warning .cell.placed,
-body.death-note-active .cell.placed {
-  background: #7a1212 !important;
-  border-color: #3f0707 !important;
-  color: #f8ecec !important;
-  box-shadow: 0 5px 0 #290303 !important;
-}
-
-body.death-note-warning .cell.traced,
-body.death-note-active .cell.traced {
-  background: #d8d2c7 !important;
-  border-color: #938474 !important;
-  color: #2a2220 !important;
-  box-shadow: 0 3px 0 #7d6f61 !important;
+body.death-note-active .message,
+body.death-note-active .word-tag,
+body.death-note-active .cell:not(.snake-head):not(.snake-body):not(.snake-bite-flash) {
+  filter: grayscale(1) brightness(0.1) opacity(1) !important;
 }
 
 body.death-note-warning .cell.snake-body,
@@ -864,7 +791,6 @@ body.death-note-active .cell.can-place.snake-head {
   color: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
-  filter: brightness(1.45) !important;
 }
 
 body.death-note-warning .cell.snake-body,
@@ -873,7 +799,7 @@ body.death-note-warning .cell.can-place.snake-body,
 body.death-note-active .cell.snake-body,
 body.death-note-active .cell.filled.snake-body,
 body.death-note-active .cell.can-place.snake-body {
-  background: #39ff14 !important;
+  background: #23c407 !important;
 }
 
 body.death-note-warning .cell.snake-head,
@@ -882,14 +808,14 @@ body.death-note-warning .cell.can-place.snake-head,
 body.death-note-active .cell.snake-head,
 body.death-note-active .cell.filled.snake-head,
 body.death-note-active .cell.can-place.snake-head {
-  background: #39ff14 !important;
+  background: #23c407 !important;
 }
 
 body.death-note-warning .cell.snake-head.eating,
 body.death-note-warning .cell.filled.snake-head.eating,
 body.death-note-active .cell.snake-head.eating,
 body.death-note-active .cell.filled.snake-head.eating {
-  background: #7dff5a !important;
+  background: #ff2a2a !important;
 }
 
 body.death-note-warning .turn-hint,
@@ -1344,7 +1270,7 @@ function clearSnakeTimers(includeFinish = true) {
   }
 }
 
-function resetSnakeState() {
+function resetSnakeState({ clearBiteFlash = true } = {}) {
   document.body.classList.add('snake-restoring');
   cancelAnimationFrame(state.snakeAnimationFrame);
   state.snakeAnimationFrame = null;
@@ -1355,9 +1281,11 @@ function resetSnakeState() {
   state.snakePath = [];
   state.snakeHasEaten = false;
   state.selectedEmptyCell = null;
-  clearTimeout(state.snakeBiteFlashTimer);
-  state.snakeBiteFlashTimer = null;
-  state.snakeBiteFlash = null;
+  if (clearBiteFlash) {
+    clearTimeout(state.snakeBiteFlashTimer);
+    state.snakeBiteFlashTimer = null;
+    state.snakeBiteFlash = null;
+  }
 
   const trap = document.getElementById('kb-trap');
   trap.value = '';
@@ -1404,7 +1332,7 @@ function startSnakeAppearance() {
 function finishSnakeAppearance() {
   clearTimeout(state.snakeFinishTimer);
   state.snakeFinishTimer = null;
-  resetSnakeState();
+  resetSnakeState({ clearBiteFlash: false });
   renderAll();
 }
 
@@ -1421,7 +1349,7 @@ function removeSnakeTarget() {
     state.snakeBiteFlash = null;
     state.snakeBiteFlashTimer = null;
     if (state.phase === 'playing') renderGrid();
-  }, 300);
+  }, 500);
   renderGrid();
 }
 
@@ -1905,10 +1833,11 @@ function renderGrid() {
       const isPlaced = state.placedPos && state.placedPos[0] === row && state.placedPos[1] === col;
       const isSel    = state.selectedEmptyCell && state.selectedEmptyCell[0] === row && state.selectedEmptyCell[1] === col;
       const pathIdx  = state.tracedPath.findIndex(([r, c]) => r === row && c === col);
+      const isBiteFlash = state.snakeBiteFlash && state.snakeBiteFlash[0] === row && state.snakeBiteFlash[1] === col;
 
       const cell = document.createElement('div');
       cell.className = 'cell';
-      if (state.snakeBiteFlash && state.snakeBiteFlash[0] === row && state.snakeBiteFlash[1] === col) {
+      if (isBiteFlash) {
         cell.classList.add('snake-bite-flash');
       }
       if (state.snakeTarget && state.snakeTarget[0] === row && state.snakeTarget[1] === col && !state.snakeHasEaten) {
@@ -1934,7 +1863,7 @@ function renderGrid() {
         cell.classList.add('selected-empty');
         cell.textContent = '_';
       } else {
-        if (state.phase === 'playing' && isValidPlacement(row, col)) {
+        if (!isBiteFlash && state.phase === 'playing' && isValidPlacement(row, col)) {
           cell.classList.add('can-place');
         }
       }
@@ -1945,6 +1874,14 @@ function renderGrid() {
         if (state.snakeTarget && !state.snakeHasEaten && row === state.snakeTarget[0] && col === state.snakeTarget[1]) {
           cell.classList.add('eating');
         }
+      }
+
+      if (isBiteFlash) {
+        cell.style.setProperty('background', '#ff2a2a', 'important');
+        cell.style.setProperty('border-color', '#ff2a2a', 'important');
+        cell.style.setProperty('box-shadow', 'none', 'important');
+        cell.style.setProperty('color', 'transparent', 'important');
+        cell.style.setProperty('filter', 'none', 'important');
       }
 
       cell.addEventListener('click', () => onCellClick(row, col));
